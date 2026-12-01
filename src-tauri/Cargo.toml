@@ -1,0 +1,29 @@
+[package]
+name = "rustmc-tauri"
+version = "0.4.0"
+description = "RustMC 启动器 —— Tauri 桌面端（Rust 后端复用 core，Web 前端按草图重做）"
+edition = "2024"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+thiserror = "1"
+futures = "0.3"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.13", default-features = false, features = ["form", "json", "query", "rustls", "stream"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+tar = "0.4"
+flate2 = "1.0"
+hex = "0.4"
+md-5 = "0.11"
+sha1 = "0.11"
+dirs = "7"
+
+[features]
+# 正式发布启用；开发期关闭以保留控制台输出。
+custom-protocol = ["tauri/custom-protocol"]
